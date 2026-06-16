@@ -18,6 +18,9 @@
       --lowes-dk:  #003f70;
       --lowes-bg:  #e8f0f8;
       --lowes-bdr: #a8c8e8;
+      --done-green:#2a9d2a;
+      --done-bg:   #edfaed;
+      --done-bdr:  #6dd46d;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -83,15 +86,69 @@
 
     /* ── MAIN ── */
     .main {
-      max-width: 900px; margin: 0 auto;
+      max-width: 920px; margin: 0 auto;
       padding: 34px 48px 52px;
     }
 
     .section-eye {
       font-size: 10px; text-transform: uppercase;
       letter-spacing: 1.8px; color: var(--cv-muted);
-      font-weight: 700; margin-bottom: 16px;
+      font-weight: 700; margin-bottom: 14px;
     }
+
+    /* ── PROGRESS TRACKER ── */
+    .progress-banner {
+      background: #fff;
+      border: 1.5px solid var(--cv-border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .progress-banner.all-done {
+      background: var(--done-bg);
+      border-color: var(--done-bdr);
+    }
+    .progress-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .progress-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cv-navy);
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-width: 140px;
+    }
+    .progress-banner.all-done .progress-label { color: var(--done-green); }
+    .progress-track {
+      flex: 1;
+      background: #e4eaf4;
+      border-radius: 99px;
+      height: 9px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--cv-gold);
+      border-radius: 99px;
+      width: 0%;
+      transition: width 0.45s ease;
+    }
+    .progress-banner.all-done .progress-fill { background: var(--done-green); }
+    .progress-count {
+      font-size: 12.5px;
+      color: var(--cv-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .progress-banner.all-done .progress-count { color: var(--done-green); }
 
     /* ── STORE CARD ── */
     .store-card {
@@ -109,7 +166,6 @@
       display: flex; align-items: center; gap: 12px;
     }
 
-    /* Lowe's logo SVG inline */
     .store-hdr svg { flex-shrink: 0; }
 
     .store-hdr-name {
@@ -136,7 +192,7 @@
     thead th.c { text-align: center; }
     thead th.r { text-align: right; }
 
-    tbody tr { border-bottom: 1px solid #eef1f7; transition: background 0.12s; }
+    tbody tr { border-bottom: 1px solid #eef1f7; transition: background 0.2s; }
     tbody tr:last-child { border-bottom: none; }
     tbody tr:hover { background: #f8fafd; }
 
@@ -144,7 +200,10 @@
 
     /* item name + badges */
     .item-top { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
-    .item-name { font-size: 15.5px; font-weight: 700; line-height: 1.3; color: var(--cv-text); }
+    .item-name {
+      font-size: 15.5px; font-weight: 700; line-height: 1.3; color: var(--cv-text);
+      transition: color 0.2s, text-decoration 0.2s;
+    }
 
     .badge {
       display: inline-block; font-size: 10px; font-weight: 700;
@@ -173,22 +232,69 @@
     }
 
     .unit-price { font-size: 13.5px; color: var(--cv-muted); }
-    .line-total { font-size: 16px; font-weight: 800; color: var(--cv-navy); }
+    .line-total { font-size: 16px; font-weight: 800; color: var(--cv-navy); transition: color 0.2s; }
+
+    /* ── PURCHASED ROW STATE ── */
+    tbody tr.purchased {
+      background: #f2fbf2 !important;
+    }
+    tbody tr.purchased .item-name {
+      text-decoration: line-through;
+      color: var(--cv-muted);
+    }
+    tbody tr.purchased .line-total {
+      color: var(--cv-muted);
+    }
+    tbody tr.purchased .badge-model,
+    tbody tr.purchased .badge-item {
+      opacity: 0.5;
+    }
 
     /* ── BUY BUTTON ── */
     .btn-buy {
       display: inline-flex; align-items: center; gap: 7px;
       background: var(--lowes); color: #fff;
-      padding: 11px 22px; border-radius: 8px;
-      font-weight: 800; font-size: 14px; text-decoration: none;
+      padding: 10px 18px; border-radius: 8px;
+      font-weight: 800; font-size: 13.5px; text-decoration: none;
       letter-spacing: 0.2px; white-space: nowrap;
       box-shadow: 0 3px 8px rgba(0,80,142,0.35);
       transition: background 0.15s, transform 0.12s, box-shadow 0.12s;
     }
     .btn-buy:hover  { background: var(--lowes-dk); transform: translateY(-2px); box-shadow: 0 5px 14px rgba(0,80,142,0.4); }
     .btn-buy:active { transform: translateY(0); }
-
     .btn-buy svg { width: 14px; height: 14px; fill: currentColor; }
+
+    /* ── MARK PURCHASED BUTTON ── */
+    .btn-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 9px;
+      padding: 7px 14px;
+      border-radius: 7px;
+      border: 1.5px solid #c8d4e4;
+      background: #fff;
+      color: var(--cv-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+      width: 100%;
+    }
+    .btn-status:hover {
+      border-color: var(--done-green);
+      color: var(--done-green);
+      background: var(--done-bg);
+    }
+    .btn-status.done {
+      border-color: var(--done-green);
+      background: var(--done-bg);
+      color: var(--done-green);
+    }
+    .btn-status .chk-icon { font-size: 13px; line-height: 1; }
 
     /* ── SUMMARY ── */
     .bottom { display: flex; gap: 24px; align-items: flex-start; margin-top: 24px; }
@@ -255,17 +361,18 @@
       .info-strip { padding: 16px 20px; flex-wrap: wrap; gap: 14px; }
       .ic { border-right: none; margin-right: 0; padding-right: 0; min-width: 45%; }
       .main { padding: 20px 16px 36px; }
-      td { padding: 16px 16px; }
-      thead th { padding: 10px 16px; }
+      td { padding: 16px 14px; }
+      thead th { padding: 10px 14px; }
       .bottom { flex-direction: column; }
       .summary { min-width: 100%; }
-      .btn-buy { padding: 10px 16px; font-size: 13px; }
+      .btn-buy { padding: 10px 14px; font-size: 13px; }
+      .progress-label { min-width: 100px; font-size: 12px; }
     }
 
     @media print {
       body { background: #fff; }
       .store-card, .summary { box-shadow: none; border: 1px solid #ccc; }
-      .btn-buy { box-shadow: none; }
+      .btn-buy, .btn-status { box-shadow: none; }
     }
   </style>
 </head>
@@ -322,12 +429,21 @@
 
   <div class="section-eye">Materials List — Shop at Lowe's</div>
 
+  <!-- PURCHASE PROGRESS TRACKER -->
+  <div class="progress-banner" id="progress-banner">
+    <span class="progress-icon" id="progress-icon">🛒</span>
+    <span class="progress-label" id="progress-label">Shopping Progress</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <span class="progress-count" id="progress-count">0 of 3 purchased</span>
+  </div>
+
   <!-- LOWE'S CARD -->
   <div class="store-card">
 
     <!-- Store header -->
     <div class="store-hdr">
-      <!-- Lowe's wordmark SVG -->
       <svg width="80" height="28" viewBox="0 0 80 28" xmlns="http://www.w3.org/2000/svg">
         <rect width="80" height="28" rx="4" fill="#00508e"/>
         <text x="8" y="20" font-family="Arial Black, Arial" font-weight="900" font-size="16" fill="white" letter-spacing="1">LOWE'S</text>
@@ -339,17 +455,17 @@
     <table>
       <thead>
         <tr>
-          <th style="width:52%">Item</th>
+          <th style="width:48%">Item</th>
           <th class="c">Qty</th>
           <th class="r">Unit Price</th>
           <th class="r">Total</th>
-          <th class="c" style="width:140px">Order</th>
+          <th class="c" style="width:155px">Order</th>
         </tr>
       </thead>
       <tbody>
 
         <!-- ── ITEM 1: VEVOR BACKUP INVERTER ── -->
-        <tr>
+        <tr data-id="item-1">
           <td>
             <div class="item-top">
               <div class="item-name">VEVOR 2500W Sump Pump Battery Backup System</div>
@@ -381,11 +497,14 @@
               <svg viewBox="0 0 20 20"><path d="M3 1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm7 3a1 1 0 0 0 0 2h2.586L8.293 10.293a1 1 0 1 0 1.414 1.414L14 7.414V10a1 1 0 1 0 2 0V5a1 1 0 0 0-1-1h-5z"/></svg>
               Buy Now
             </a>
+            <button class="btn-status" onclick="toggleItem('item-1', this)">
+              <span class="chk-icon">○</span> Mark Purchased
+            </button>
           </td>
         </tr>
 
         <!-- ── ITEM 2: BASEMENT WATCHDOG BATTERY ── -->
-        <tr>
+        <tr data-id="item-2">
           <td>
             <div class="item-top">
               <div class="item-name">Basement Watchdog Maintenance Free (AGM) Standby Battery</div>
@@ -417,11 +536,14 @@
               <svg viewBox="0 0 20 20"><path d="M3 1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm7 3a1 1 0 0 0 0 2h2.586L8.293 10.293a1 1 0 1 0 1.414 1.414L14 7.414V10a1 1 0 1 0 2 0V5a1 1 0 0 0-1-1h-5z"/></svg>
               Buy Now
             </a>
+            <button class="btn-status" onclick="toggleItem('item-2', this)">
+              <span class="chk-icon">○</span> Mark Purchased
+            </button>
           </td>
         </tr>
 
         <!-- ── ITEM 3: LARSON STORM DOOR SWEEP ── -->
-        <tr>
+        <tr data-id="item-3">
           <td>
             <div class="item-top">
               <div class="item-name">LARSON 37-1/4-in Black Storm Door Sweep</div>
@@ -452,6 +574,9 @@
               <svg viewBox="0 0 20 20"><path d="M3 1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm7 3a1 1 0 0 0 0 2h2.586L8.293 10.293a1 1 0 1 0 1.414 1.414L14 7.414V10a1 1 0 1 0 2 0V5a1 1 0 0 0-1-1h-5z"/></svg>
               Buy Now
             </a>
+            <button class="btn-status" onclick="toggleItem('item-3', this)">
+              <span class="chk-icon">○</span> Mark Purchased
+            </button>
           </td>
         </tr>
 
@@ -467,6 +592,7 @@
       Click <strong>Buy Now</strong> next to each item — it opens directly to that product's page on Lowe's.<br>
       Add both items to your Lowe's cart and check out in one session.<br><br>
       <strong>🔋 Note on the battery:</strong> The VEVOR inverter requires a 12V deep-cycle battery (sold separately). The Basement Watchdog AGM battery above is what you need. For extended backup time during long outages, Bruce can add a second battery — just let him know.<br><br>
+      <strong>✅ Tracking tip:</strong> Once you've ordered an item, click <strong>Mark Purchased</strong> to check it off. The page remembers your progress.<br><br>
       <strong>Questions?</strong> Call or text Bruce at <strong>(216) 218-0253</strong>.
     </div>
 
@@ -518,6 +644,77 @@
   Prices shown are current estimates and may vary at Lowe's at time of purchase.
   Installation by Cleveland Ventures is separate from the cost of materials.</small>
 </footer>
+
+<script>
+  const STORAGE_KEY = 'cv-wynne-sp-2026';
+
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+    catch(e) { return {}; }
+  }
+
+  function saveState(state) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch(e) {}
+  }
+
+  function toggleItem(id, btn) {
+    const state = loadState();
+    state[id] = !state[id];
+    saveState(state);
+    applyState(state);
+  }
+
+  function applyState(state) {
+    const rows = document.querySelectorAll('tr[data-id]');
+    let purchased = 0;
+    const total = rows.length;
+
+    rows.forEach(row => {
+      const id = row.dataset.id;
+      const btn = row.querySelector('.btn-status');
+      const icon = btn.querySelector('.chk-icon');
+
+      if (state[id]) {
+        row.classList.add('purchased');
+        btn.classList.add('done');
+        icon.textContent = '✓';
+        btn.childNodes[1].textContent = ' Purchased';
+        purchased++;
+      } else {
+        row.classList.remove('purchased');
+        btn.classList.remove('done');
+        icon.textContent = '○';
+        btn.childNodes[1].textContent = ' Mark Purchased';
+      }
+    });
+
+    // Update progress banner
+    const pct = total > 0 ? (purchased / total) * 100 : 0;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-count').textContent = purchased + ' of ' + total + ' purchased';
+    const banner = document.getElementById('progress-banner');
+    const label  = document.getElementById('progress-label');
+    const icon   = document.getElementById('progress-icon');
+
+    if (purchased === 0) {
+      banner.classList.remove('all-done');
+      label.textContent = 'Shopping Progress';
+      icon.textContent = '🛒';
+    } else if (purchased === total) {
+      banner.classList.add('all-done');
+      label.textContent = 'All Items Purchased!';
+      icon.textContent = '🎉';
+    } else {
+      banner.classList.remove('all-done');
+      label.textContent = 'Shopping Progress';
+      icon.textContent = '🛒';
+    }
+  }
+
+  // Restore state on load
+  applyState(loadState());
+</script>
 
 </body>
 </html>
