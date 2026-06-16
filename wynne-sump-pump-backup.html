@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cleveland Ventures – Sump Pump Battery Backup · Wynne Allen</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --cv-navy:   #1c3a5e;
+      --cv-navy2:  #142d4a;
+      --cv-gold:   #d4891a;
+      --cv-light:  #f2f5f9;
+      --cv-border: #dde4ee;
+      --cv-text:   #1a2a3a;
+      --cv-muted:  #6b7e94;
+      --lowes:     #00508e;
+      --lowes-dk:  #003f70;
+      --lowes-bg:  #e8f0f8;
+      --lowes-bdr: #a8c8e8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--cv-light);
+      color: var(--cv-text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: var(--cv-navy);
+      color: #fff;
+      padding: 26px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid var(--cv-gold);
+    }
+
+    .logo-wrap { display: flex; align-items: center; gap: 16px; }
+
+    .logo-icon {
+      width: 54px; height: 54px;
+      background: var(--cv-gold);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    }
+
+    .co-name  { font-size: 21px; font-weight: 800; letter-spacing: 0.3px; }
+    .co-sub   { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+
+    .header-right { text-align: right; }
+    .doc-eye  { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--cv-gold); font-weight: 700; }
+    .doc-title{ font-size: 19px; font-weight: 700; margin-top: 5px; }
+
+    /* ── INFO STRIP ── */
+    .info-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--cv-border);
+      padding: 18px 48px;
+      display: flex; gap: 0;
+    }
+
+    .ic {
+      flex: 1; padding-right: 28px;
+      border-right: 1px solid var(--cv-border);
+      margin-right: 28px;
+    }
+    .ic:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+
+    .ic label {
+      display: block;
+      font-size: 9.5px; text-transform: uppercase; letter-spacing: 1.2px;
+      color: var(--cv-muted); font-weight: 700; margin-bottom: 5px;
+    }
+    .ic span { font-size: 14.5px; font-weight: 600; }
+
+    /* ── MAIN ── */
+    .main {
+      max-width: 900px; margin: 0 auto;
+      padding: 34px 48px 52px;
+    }
+
+    .section-eye {
+      font-size: 10px; text-transform: uppercase;
+      letter-spacing: 1.8px; color: var(--cv-muted);
+      font-weight: 700; margin-bottom: 16px;
+    }
+
+    /* ── STORE CARD ── */
+    .store-card {
+      background: #fff;
+      border: 1px solid var(--cv-border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.055);
+    }
+
+    .store-hdr {
+      background: var(--lowes-bg);
+      border-bottom: 2px solid var(--lowes-bdr);
+      padding: 14px 24px;
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    /* Lowe's logo SVG inline */
+    .store-hdr svg { flex-shrink: 0; }
+
+    .store-hdr-name {
+      font-size: 15px; font-weight: 800;
+      color: var(--lowes); letter-spacing: 0.2px;
+    }
+
+    .store-hdr-sub {
+      font-size: 12px; color: var(--cv-muted);
+      margin-left: auto;
+    }
+
+    /* ── TABLE ── */
+    table { width: 100%; border-collapse: collapse; }
+
+    thead th {
+      background: #f5f8fc;
+      font-size: 10px; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--cv-muted);
+      font-weight: 700; padding: 11px 24px;
+      text-align: left;
+      border-bottom: 1px solid var(--cv-border);
+    }
+    thead th.c { text-align: center; }
+    thead th.r { text-align: right; }
+
+    tbody tr { border-bottom: 1px solid #eef1f7; transition: background 0.12s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f8fafd; }
+
+    td { padding: 20px 24px; vertical-align: top; }
+
+    /* item name + badges */
+    .item-top { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+    .item-name { font-size: 15.5px; font-weight: 700; line-height: 1.3; color: var(--cv-text); }
+
+    .badge {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 2px 8px; border-radius: 20px;
+      white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+    }
+    .badge-model { background: #eef2f8; color: var(--cv-navy); border: 1px solid #c8d8ee; }
+    .badge-item  { background: #f5f5f5; color: #555; border: 1px solid #ddd; }
+
+    .item-specs {
+      font-size: 12.5px; color: var(--cv-muted);
+      line-height: 1.6; margin-top: 4px;
+    }
+
+    .item-specs strong { color: var(--cv-text); font-weight: 600; }
+
+    .td-center { text-align: center; vertical-align: middle; }
+    .td-right  { text-align: right; vertical-align: middle; }
+
+    .qty-chip {
+      display: inline-block;
+      background: #eef2f8; color: var(--cv-navy);
+      font-weight: 800; font-size: 15px;
+      padding: 5px 14px; border-radius: 8px; min-width: 42px;
+      text-align: center;
+    }
+
+    .unit-price { font-size: 13.5px; color: var(--cv-muted); }
+    .line-total { font-size: 16px; font-weight: 800; color: var(--cv-navy); }
+
+    /* ── BUY BUTTON ── */
+    .btn-buy {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--lowes); color: #fff;
+      padding: 11px 22px; border-radius: 8px;
+      font-weight: 800; font-size: 14px; text-decoration: none;
+      letter-spacing: 0.2px; white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(0,80,142,0.35);
+      transition: background 0.15s, transform 0.12s, box-shadow 0.12s;
+    }
+    .btn-buy:hover  { background: var(--lowes-dk); transform: translateY(-2px); box-shadow: 0 5px 14px rgba(0,80,142,0.4); }
+    .btn-buy:active { transform: translateY(0); }
+
+    .btn-buy svg { width: 14px; height: 14px; fill: currentColor; }
+
+    /* ── SUMMARY ── */
+    .bottom { display: flex; gap: 24px; align-items: flex-start; margin-top: 24px; }
+
+    .note {
+      flex: 1;
+      background: #fffbec; border: 1.5px solid #f0d878;
+      border-radius: 12px; padding: 18px 20px;
+      font-size: 13px; color: #7a6010; line-height: 1.7;
+    }
+    .note strong { color: #5a4000; }
+
+    .summary {
+      background: #fff; border: 1px solid var(--cv-border);
+      border-radius: 14px; overflow: hidden; min-width: 272px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.055);
+    }
+
+    .sum-head {
+      background: #f5f8fc; border-bottom: 1px solid var(--cv-border);
+      padding: 10px 20px; font-size: 10px; text-transform: uppercase;
+      letter-spacing: 1.5px; color: var(--cv-muted); font-weight: 700;
+    }
+
+    .sum-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 20px; border-bottom: 1px solid #eef1f7;
+      font-size: 14px;
+    }
+    .sum-row:last-of-type { border-bottom: none; }
+    .sum-lbl { color: var(--cv-muted); }
+    .sum-val { font-weight: 600; }
+
+    .sum-total {
+      background: var(--cv-navy); color: #fff;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 20px;
+    }
+    .sum-total .sum-lbl { color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 600; }
+    .sum-total .sum-val { font-size: 22px; font-weight: 800; }
+
+    /* ── PRICE NOTE ── */
+    .price-note {
+      margin-top: 10px; font-size: 11.5px; color: var(--cv-muted);
+      text-align: center; line-height: 1.5;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--cv-navy2);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 28px 48px;
+      font-size: 12.5px;
+      line-height: 1.9;
+      border-top: 3px solid var(--cv-gold);
+    }
+    .footer strong { color: rgba(255,255,255,0.9); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .header { padding: 20px; flex-direction: column; gap: 14px; align-items: flex-start; }
+      .header-right { text-align: left; }
+      .info-strip { padding: 16px 20px; flex-wrap: wrap; gap: 14px; }
+      .ic { border-right: none; margin-right: 0; padding-right: 0; min-width: 45%; }
+      .main { padding: 20px 16px 36px; }
+      td { padding: 16px 16px; }
+      thead th { padding: 10px 16px; }
+      .bottom { flex-direction: column; }
+      .summary { min-width: 100%; }
+      .btn-buy { padding: 10px 16px; font-size: 13px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .store-card, .summary { box-shadow: none; border: 1px solid #ccc; }
+      .btn-buy { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="header">
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 3L2 13.5V30H12V21H20V30H30V13.5L16 3Z" fill="#1c3a5e"/>
+        <path d="M16 3L2 13.5" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M16 3L30 13.5" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="13" y="21" width="6" height="9" fill="#d4891a" rx="1"/>
+      </svg>
+    </div>
+    <div>
+      <div class="co-name">Cleveland Ventures</div>
+      <div class="co-sub">44131 LLC &nbsp;·&nbsp; (216) 218-0253</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="doc-eye">Materials Order</div>
+    <div class="doc-title">Sump Pump Battery Backup</div>
+  </div>
+</header>
+
+<!-- ═══ INFO STRIP ═══ -->
+<div class="info-strip">
+  <div class="ic">
+    <label>Customer</label>
+    <span>Wynne Allen</span>
+  </div>
+  <div class="ic">
+    <label>Job</label>
+    <span>Sump Pump Battery Backup Installation</span>
+  </div>
+  <div class="ic">
+    <label>Prepared By</label>
+    <span>Bruce Milam Jr.</span>
+  </div>
+  <div class="ic">
+    <label>Date</label>
+    <span>June 16, 2026</span>
+  </div>
+  <div class="ic">
+    <label>Reference</label>
+    <span>CV-WYNNE-SP-2026</span>
+  </div>
+</div>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main">
+
+  <div class="section-eye">Materials List — Shop at Lowe's</div>
+
+  <!-- LOWE'S CARD -->
+  <div class="store-card">
+
+    <!-- Store header -->
+    <div class="store-hdr">
+      <!-- Lowe's wordmark SVG -->
+      <svg width="80" height="28" viewBox="0 0 80 28" xmlns="http://www.w3.org/2000/svg">
+        <rect width="80" height="28" rx="4" fill="#00508e"/>
+        <text x="8" y="20" font-family="Arial Black, Arial" font-weight="900" font-size="16" fill="white" letter-spacing="1">LOWE'S</text>
+      </svg>
+      <span class="store-hdr-name">Lowe's Home Improvement</span>
+      <span class="store-hdr-sub">3 items &nbsp;·&nbsp; lowes.com</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:52%">Item</th>
+          <th class="c">Qty</th>
+          <th class="r">Unit Price</th>
+          <th class="r">Total</th>
+          <th class="c" style="width:140px">Order</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <!-- ── ITEM 1: VEVOR BACKUP INVERTER ── -->
+        <tr>
+          <td>
+            <div class="item-top">
+              <div class="item-name">VEVOR 2500W Sump Pump Battery Backup System</div>
+            </div>
+            <div style="margin-bottom:6px;">
+              <span class="badge badge-model">Model: SGPC2500W-121</span>
+              &nbsp;
+              <span class="badge badge-item">Lowe's #7720081</span>
+            </div>
+            <div class="item-specs">
+              <strong>LCD Display</strong> · Auto-switches to battery on power loss<br>
+              2500W rated · 5000W peak · Dual outlets (supports 2 pumps)<br>
+              Pure sine wave · 20A fast charging · 22.7A operating current<br>
+              <strong>Includes:</strong> 3-ft battery cables, fuses, power cord
+            </div>
+          </td>
+          <td class="td-center"><span class="qty-chip">1</span></td>
+          <td class="td-right">
+            <div class="line-total">$249.99</div>
+            <div class="unit-price">per unit</div>
+          </td>
+          <td class="td-right">
+            <div class="line-total">$249.99</div>
+          </td>
+          <td class="td-center">
+            <a class="btn-buy"
+               href="https://www.lowes.com/pd/VEVOR-2500W-Sump-Pump-Battery-Backup-System-LCD-Display-Auto-Switches-to-Battery-Inverter-Power-for-Continuous-Sump-Pump-Operation-Sump-Pump-Battery-Backup-Inverter-for-Emergency-and-Power-Outage/7720081"
+               target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20"><path d="M3 1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm7 3a1 1 0 0 0 0 2h2.586L8.293 10.293a1 1 0 1 0 1.414 1.414L14 7.414V10a1 1 0 1 0 2 0V5a1 1 0 0 0-1-1h-5z"/></svg>
+              Buy Now
+            </a>
+          </td>
+        </tr>
+
+        <!-- ── ITEM 2: BASEMENT WATCHDOG BATTERY ── -->
+        <tr>
+          <td>
+            <div class="item-top">
+              <div class="item-name">Basement Watchdog Maintenance Free (AGM) Standby Battery</div>
+            </div>
+            <div style="margin-bottom:6px;">
+              <span class="badge badge-model">Model: BW-27AGM</span>
+              &nbsp;
+              <span class="badge badge-item">Lowe's #955639</span>
+            </div>
+            <div class="item-specs">
+              <strong>Sealed AGM — zero maintenance</strong> · No water or fluid to add<br>
+              Up to 80-hour protection (10% duty cycle) · Runs pump intermittently for days<br>
+              Compatible with most Basement Watchdog systems (BWE, BWSP+, BWD12-120C+)<br>
+              <strong>Tip:</strong> Add a 2nd battery to double your backup run time
+            </div>
+          </td>
+          <td class="td-center"><span class="qty-chip">1</span></td>
+          <td class="td-right">
+            <div class="line-total">$209.00</div>
+            <div class="unit-price">per unit</div>
+          </td>
+          <td class="td-right">
+            <div class="line-total">$209.00</div>
+          </td>
+          <td class="td-center">
+            <a class="btn-buy"
+               href="https://www.lowes.com/pd/Basement-Watchdog-Maintenance-Free-AGM-Standby-Battery/1000437963"
+               target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20"><path d="M3 1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm7 3a1 1 0 0 0 0 2h2.586L8.293 10.293a1 1 0 1 0 1.414 1.414L14 7.414V10a1 1 0 1 0 2 0V5a1 1 0 0 0-1-1h-5z"/></svg>
+              Buy Now
+            </a>
+          </td>
+        </tr>
+
+        <!-- ── ITEM 3: LARSON STORM DOOR SWEEP ── -->
+        <tr>
+          <td>
+            <div class="item-top">
+              <div class="item-name">LARSON 37-1/4-in Black Storm Door Sweep</div>
+            </div>
+            <div style="margin-bottom:6px;">
+              <span class="badge badge-model">Model: 2029498R</span>
+              &nbsp;
+              <span class="badge badge-item">Lowe's #618787</span>
+            </div>
+            <div class="item-specs">
+              <strong>Double expander sweep</strong> · Attaches to bottom of door for tight seal<br>
+              37-1/4-in length · Can be cut to fit · Black finish<br>
+              Replacement for torn or worn storm door sweep
+            </div>
+          </td>
+          <td class="td-center"><span class="qty-chip">1</span></td>
+          <td class="td-right">
+            <div class="line-total">$12.00</div>
+            <div class="unit-price">per unit</div>
+          </td>
+          <td class="td-right">
+            <div class="line-total">$12.00</div>
+          </td>
+          <td class="td-center">
+            <a class="btn-buy"
+               href="https://www.lowes.com/pd/LARSON-37-1-4-in-Black-Storm-Door-Sweep/50380624"
+               target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20"><path d="M3 1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm7 3a1 1 0 0 0 0 2h2.586L8.293 10.293a1 1 0 1 0 1.414 1.414L14 7.414V10a1 1 0 1 0 2 0V5a1 1 0 0 0-1-1h-5z"/></svg>
+              Buy Now
+            </a>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div><!-- /store-card -->
+
+  <!-- BOTTOM AREA -->
+  <div class="bottom">
+
+    <div class="note">
+      <strong>📋 How to order:</strong><br>
+      Click <strong>Buy Now</strong> next to each item — it opens directly to that product's page on Lowe's.<br>
+      Add both items to your Lowe's cart and check out in one session.<br><br>
+      <strong>🔋 Note on the battery:</strong> The VEVOR inverter requires a 12V deep-cycle battery (sold separately). The Basement Watchdog AGM battery above is what you need. For extended backup time during long outages, Bruce can add a second battery — just let him know.<br><br>
+      <strong>Questions?</strong> Call or text Bruce at <strong>(216) 218-0253</strong>.
+    </div>
+
+    <div>
+      <div class="summary">
+        <div class="sum-head">Order Summary</div>
+        <div class="sum-row">
+          <span class="sum-lbl">VEVOR 2500W Backup Inverter</span>
+          <span class="sum-val">$249.99</span>
+        </div>
+        <div class="sum-row">
+          <span class="sum-lbl">Basement Watchdog AGM Battery</span>
+          <span class="sum-val">$209.00</span>
+        </div>
+        <div class="sum-row">
+          <span class="sum-lbl">LARSON Storm Door Sweep</span>
+          <span class="sum-val">$12.00</span>
+        </div>
+        <div class="sum-row">
+          <span class="sum-lbl">Subtotal (3 items)</span>
+          <span class="sum-val">$470.99</span>
+        </div>
+        <div class="sum-row">
+          <span class="sum-lbl">Est. Tax (~8%)</span>
+          <span class="sum-val">$37.68</span>
+        </div>
+        <div class="sum-total">
+          <span class="sum-lbl">Estimated Total</span>
+          <span class="sum-val">$508.67</span>
+        </div>
+      </div>
+      <div class="price-note">
+        * Prices are current market estimates and<br>may vary slightly at time of purchase.
+      </div>
+    </div>
+
+  </div><!-- /bottom -->
+
+</div><!-- /main -->
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <strong>Cleveland Ventures 44131 LLC</strong>
+  &nbsp;·&nbsp; Bruce Milam Jr.
+  &nbsp;·&nbsp; (216) 218-0253
+  &nbsp;·&nbsp; brucemilamjr@gmail.com
+  <br>
+  <small>This materials list was prepared specifically for the Sump Pump Battery Backup Installation job at Wynne Allen's property.
+  Prices shown are current estimates and may vary at Lowe's at time of purchase.
+  Installation by Cleveland Ventures is separate from the cost of materials.</small>
+</footer>
+
+</body>
+</html>
