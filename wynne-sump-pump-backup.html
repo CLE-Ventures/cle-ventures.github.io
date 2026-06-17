@@ -25,6 +25,9 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* Hard stop on any horizontal overflow */
+    html, body { max-width: 100%; overflow-x: hidden; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
       background: var(--cv-light);
@@ -37,17 +40,18 @@
     .header {
       background: var(--cv-navy);
       color: #fff;
-      padding: 26px 48px;
+      padding: 22px 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
       border-bottom: 4px solid var(--cv-gold);
     }
 
-    .logo-wrap { display: flex; align-items: center; gap: 16px; }
+    .logo-wrap { display: flex; align-items: center; gap: 14px; }
 
     .logo-icon {
-      width: 54px; height: 54px;
+      width: 52px; height: 52px;
       background: var(--cv-gold);
       border-radius: 12px;
       display: flex; align-items: center; justify-content: center;
@@ -55,39 +59,43 @@
       box-shadow: 0 3px 10px rgba(0,0,0,0.3);
     }
 
-    .co-name  { font-size: 21px; font-weight: 800; letter-spacing: 0.3px; }
-    .co-sub   { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+    .co-name { font-size: 20px; font-weight: 800; letter-spacing: 0.3px; }
+    .co-sub  { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 3px; }
 
     .header-right { text-align: right; }
-    .doc-eye  { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--cv-gold); font-weight: 700; }
-    .doc-title{ font-size: 19px; font-weight: 700; margin-top: 5px; }
+    .doc-eye   { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--cv-gold); font-weight: 700; }
+    .doc-title { font-size: 18px; font-weight: 700; margin-top: 4px; }
 
     /* ── INFO STRIP ── */
     .info-strip {
       background: #fff;
       border-bottom: 1px solid var(--cv-border);
-      padding: 18px 48px;
-      display: flex; gap: 0;
+      padding: 16px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
     }
 
     .ic {
-      flex: 1; padding-right: 28px;
+      flex: 1;
+      min-width: 110px;
+      padding: 6px 24px 6px 0;
       border-right: 1px solid var(--cv-border);
-      margin-right: 28px;
+      margin-right: 24px;
     }
     .ic:last-child { border-right: none; margin-right: 0; padding-right: 0; }
 
     .ic label {
       display: block;
       font-size: 9.5px; text-transform: uppercase; letter-spacing: 1.2px;
-      color: var(--cv-muted); font-weight: 700; margin-bottom: 5px;
+      color: var(--cv-muted); font-weight: 700; margin-bottom: 4px;
     }
-    .ic span { font-size: 14.5px; font-weight: 600; }
+    .ic span { font-size: 14px; font-weight: 600; }
 
     /* ── MAIN ── */
     .main {
       max-width: 920px; margin: 0 auto;
-      padding: 34px 48px 52px;
+      padding: 28px 24px 52px;
     }
 
     .section-eye {
@@ -101,52 +109,38 @@
       background: #fff;
       border: 1.5px solid var(--cv-border);
       border-radius: 12px;
-      padding: 14px 20px;
+      padding: 13px 18px;
       margin-bottom: 18px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      flex-wrap: wrap;
+      gap: 12px;
       transition: background 0.3s, border-color 0.3s;
     }
-    .progress-banner.all-done {
-      background: var(--done-bg);
-      border-color: var(--done-bdr);
-    }
-    .progress-icon {
-      font-size: 20px;
-      flex-shrink: 0;
-      line-height: 1;
-    }
+    .progress-banner.all-done { background: var(--done-bg); border-color: var(--done-bdr); }
+
+    .progress-icon { font-size: 20px; flex-shrink: 0; line-height: 1; }
+
     .progress-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--cv-navy);
-      white-space: nowrap;
-      flex-shrink: 0;
-      min-width: 140px;
+      font-size: 13px; font-weight: 700; color: var(--cv-navy);
+      white-space: nowrap; flex-shrink: 0;
     }
     .progress-banner.all-done .progress-label { color: var(--done-green); }
+
     .progress-track {
-      flex: 1;
-      background: #e4eaf4;
-      border-radius: 99px;
-      height: 9px;
-      overflow: hidden;
+      flex: 1; min-width: 60px;
+      background: #e4eaf4; border-radius: 99px; height: 9px; overflow: hidden;
     }
     .progress-fill {
-      height: 100%;
-      background: var(--cv-gold);
-      border-radius: 99px;
-      width: 0%;
+      height: 100%; background: var(--cv-gold);
+      border-radius: 99px; width: 0%;
       transition: width 0.45s ease;
     }
     .progress-banner.all-done .progress-fill { background: var(--done-green); }
+
     .progress-count {
-      font-size: 12.5px;
-      color: var(--cv-muted);
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
+      font-size: 12.5px; color: var(--cv-muted);
+      font-weight: 600; white-space: nowrap; flex-shrink: 0;
     }
     .progress-banner.all-done .progress-count { color: var(--done-green); }
 
@@ -162,141 +156,106 @@
     .store-hdr {
       background: var(--lowes-bg);
       border-bottom: 2px solid var(--lowes-bdr);
-      padding: 14px 24px;
-      display: flex; align-items: center; gap: 12px;
+      padding: 13px 20px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
     }
-
     .store-hdr svg { flex-shrink: 0; }
+    .store-hdr-name { font-size: 15px; font-weight: 800; color: var(--lowes); }
+    .store-hdr-sub  { font-size: 12px; color: var(--cv-muted); margin-left: auto; }
 
-    .store-hdr-name {
-      font-size: 15px; font-weight: 800;
-      color: var(--lowes); letter-spacing: 0.2px;
+    /* ── ITEM CARDS (replaces the table) ── */
+    .items-list { display: flex; flex-direction: column; }
+
+    .item-card {
+      display: grid;
+      grid-template-columns: 1fr 168px;
+      gap: 20px;
+      padding: 20px 24px;
+      border-bottom: 1px solid #eef1f7;
+      transition: background 0.2s;
     }
+    .item-card:last-child { border-bottom: none; }
+    .item-card:hover { background: #f8fafd; }
 
-    .store-hdr-sub {
-      font-size: 12px; color: var(--cv-muted);
-      margin-left: auto;
-    }
-
-    /* ── TABLE ── */
-    table { width: 100%; border-collapse: collapse; }
-
-    thead th {
-      background: #f5f8fc;
-      font-size: 10px; text-transform: uppercase;
-      letter-spacing: 1px; color: var(--cv-muted);
-      font-weight: 700; padding: 11px 24px;
-      text-align: left;
-      border-bottom: 1px solid var(--cv-border);
-    }
-    thead th.c { text-align: center; }
-    thead th.r { text-align: right; }
-
-    tbody tr { border-bottom: 1px solid #eef1f7; transition: background 0.2s; }
-    tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: #f8fafd; }
-
-    td { padding: 20px 24px; vertical-align: top; }
-
-    /* item name + badges */
-    .item-top { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+    /* Left column */
     .item-name {
-      font-size: 15.5px; font-weight: 700; line-height: 1.3; color: var(--cv-text);
+      font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--cv-text);
       transition: color 0.2s, text-decoration 0.2s;
+      margin-bottom: 6px;
     }
+
+    .item-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 
     .badge {
       display: inline-block; font-size: 10px; font-weight: 700;
-      padding: 2px 8px; border-radius: 20px;
-      white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+      padding: 2px 8px; border-radius: 20px; white-space: nowrap;
     }
     .badge-model { background: #eef2f8; color: var(--cv-navy); border: 1px solid #c8d8ee; }
     .badge-item  { background: #f5f5f5; color: #555; border: 1px solid #ddd; }
 
-    .item-specs {
-      font-size: 12.5px; color: var(--cv-muted);
-      line-height: 1.6; margin-top: 4px;
-    }
-
+    .item-specs { font-size: 12.5px; color: var(--cv-muted); line-height: 1.6; }
     .item-specs strong { color: var(--cv-text); font-weight: 600; }
 
-    .td-center { text-align: center; vertical-align: middle; }
-    .td-right  { text-align: right; vertical-align: middle; }
+    /* Right column */
+    .item-meta {
+      display: flex; flex-direction: column;
+      align-items: flex-end; gap: 10px;
+    }
+
+    .item-price-row {
+      display: flex; align-items: center; gap: 12px;
+    }
 
     .qty-chip {
-      display: inline-block;
+      display: inline-flex; align-items: center; justify-content: center;
       background: #eef2f8; color: var(--cv-navy);
-      font-weight: 800; font-size: 15px;
-      padding: 5px 14px; border-radius: 8px; min-width: 42px;
-      text-align: center;
+      font-weight: 800; font-size: 14px;
+      padding: 5px 11px; border-radius: 8px; min-width: 38px;
+      flex-shrink: 0;
     }
 
-    .unit-price { font-size: 13.5px; color: var(--cv-muted); }
-    .line-total { font-size: 16px; font-weight: 800; color: var(--cv-navy); transition: color 0.2s; }
+    .price-stack { text-align: right; }
+    .line-total  { font-size: 16px; font-weight: 800; color: var(--cv-navy); transition: color 0.2s; }
+    .unit-price  { font-size: 11.5px; color: var(--cv-muted); margin-top: 1px; }
 
-    /* ── PURCHASED ROW STATE ── */
-    tbody tr.purchased {
-      background: #f2fbf2 !important;
-    }
-    tbody tr.purchased .item-name {
-      text-decoration: line-through;
-      color: var(--cv-muted);
-    }
-    tbody tr.purchased .line-total {
-      color: var(--cv-muted);
-    }
-    tbody tr.purchased .badge-model,
-    tbody tr.purchased .badge-item {
-      opacity: 0.5;
-    }
+    .item-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 
-    /* ── BUY BUTTON ── */
+    /* ── PURCHASED STATE ── */
+    .item-card.purchased { background: #f2fbf2 !important; }
+    .item-card.purchased .item-name   { text-decoration: line-through; color: var(--cv-muted); }
+    .item-card.purchased .line-total  { color: var(--cv-muted); }
+    .item-card.purchased .badge-model,
+    .item-card.purchased .badge-item  { opacity: 0.5; }
+
+    /* ── BUY NOW ── */
     .btn-buy {
-      display: inline-flex; align-items: center; gap: 7px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       background: var(--lowes); color: #fff;
-      padding: 10px 18px; border-radius: 8px;
-      font-weight: 800; font-size: 13.5px; text-decoration: none;
+      padding: 10px 14px; border-radius: 8px; width: 100%;
+      font-weight: 800; font-size: 13px; text-decoration: none;
       letter-spacing: 0.2px; white-space: nowrap;
-      box-shadow: 0 3px 8px rgba(0,80,142,0.35);
+      box-shadow: 0 3px 8px rgba(0,80,142,0.3);
       transition: background 0.15s, transform 0.12s, box-shadow 0.12s;
     }
     .btn-buy:hover  { background: var(--lowes-dk); transform: translateY(-2px); box-shadow: 0 5px 14px rgba(0,80,142,0.4); }
     .btn-buy:active { transform: translateY(0); }
-    .btn-buy svg { width: 14px; height: 14px; fill: currentColor; }
+    .btn-buy svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
 
-    /* ── MARK PURCHASED BUTTON ── */
+    /* ── MARK PURCHASED ── */
     .btn-status {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      margin-top: 9px;
-      padding: 7px 14px;
-      border-radius: 7px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 7px 12px; border-radius: 7px; width: 100%;
       border: 1.5px solid #c8d4e4;
-      background: #fff;
-      color: var(--cv-muted);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.18s;
-      white-space: nowrap;
-      letter-spacing: 0.2px;
-      width: 100%;
+      background: #fff; color: var(--cv-muted);
+      font-size: 11.5px; font-weight: 700;
+      cursor: pointer; transition: all 0.18s;
+      white-space: nowrap; letter-spacing: 0.2px;
     }
-    .btn-status:hover {
-      border-color: var(--done-green);
-      color: var(--done-green);
-      background: var(--done-bg);
-    }
-    .btn-status.done {
-      border-color: var(--done-green);
-      background: var(--done-bg);
-      color: var(--done-green);
-    }
+    .btn-status:hover { border-color: var(--done-green); color: var(--done-green); background: var(--done-bg); }
+    .btn-status.done  { border-color: var(--done-green); background: var(--done-bg); color: var(--done-green); }
     .btn-status .chk-icon { font-size: 13px; line-height: 1; }
 
-    /* ── SUMMARY ── */
+    /* ── BOTTOM ── */
     .bottom { display: flex; gap: 24px; align-items: flex-start; margin-top: 24px; }
 
     .note {
@@ -321,8 +280,7 @@
 
     .sum-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 20px; border-bottom: 1px solid #eef1f7;
-      font-size: 14px;
+      padding: 11px 20px; border-bottom: 1px solid #eef1f7; font-size: 13.5px;
     }
     .sum-row:last-of-type { border-bottom: none; }
     .sum-lbl { color: var(--cv-muted); }
@@ -331,12 +289,11 @@
     .sum-total {
       background: var(--cv-navy); color: #fff;
       display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 20px;
+      padding: 15px 20px;
     }
     .sum-total .sum-lbl { color: rgba(255,255,255,0.7); font-size: 13px; font-weight: 600; }
     .sum-total .sum-val { font-size: 22px; font-weight: 800; }
 
-    /* ── PRICE NOTE ── */
     .price-note {
       margin-top: 10px; font-size: 11.5px; color: var(--cv-muted);
       text-align: center; line-height: 1.5;
@@ -344,29 +301,87 @@
 
     /* ── FOOTER ── */
     .footer {
-      background: var(--cv-navy2);
-      color: rgba(255,255,255,0.6);
-      text-align: center;
-      padding: 28px 48px;
-      font-size: 12.5px;
-      line-height: 1.9;
+      background: var(--cv-navy2); color: rgba(255,255,255,0.6);
+      text-align: center; padding: 26px 24px;
+      font-size: 12.5px; line-height: 1.9;
       border-top: 3px solid var(--cv-gold);
     }
     .footer strong { color: rgba(255,255,255,0.9); }
 
-    /* ── RESPONSIVE ── */
-    @media (max-width: 680px) {
-      .header { padding: 20px; flex-direction: column; gap: 14px; align-items: flex-start; }
+    /* ════════════════════════════════════════
+       MOBILE  ≤ 640px
+       The table is gone — cards collapse to
+       a single column. Everything else tightens.
+    ════════════════════════════════════════ */
+    @media (max-width: 640px) {
+
+      /* Header stacks logo over title */
+      .header { padding: 16px; flex-direction: column; align-items: flex-start; gap: 10px; }
       .header-right { text-align: left; }
-      .info-strip { padding: 16px 20px; flex-wrap: wrap; gap: 14px; }
-      .ic { border-right: none; margin-right: 0; padding-right: 0; min-width: 45%; }
-      .main { padding: 20px 16px 36px; }
-      td { padding: 16px 14px; }
-      thead th { padding: 10px 14px; }
-      .bottom { flex-direction: column; }
+      .doc-title { font-size: 15px; }
+      .co-name   { font-size: 17px; }
+      .logo-icon { width: 44px; height: 44px; }
+
+      /* Info strip: 2-up grid */
+      .info-strip { padding: 12px 16px; }
+      .ic {
+        flex: 0 0 calc(50% - 8px);
+        min-width: 0;
+        padding: 8px 0;
+        border-right: none;
+        margin-right: 0;
+        border-bottom: 1px solid var(--cv-border);
+      }
+      /* Remove bottom border from last two items */
+      .ic:nth-last-child(-n+2) { border-bottom: none; }
+
+      /* Main content tighter */
+      .main { padding: 16px 12px 36px; }
+
+      /* Progress banner allows wrapping on tiny screens */
+      .progress-banner { padding: 11px 14px; gap: 10px; }
+      .progress-label  { font-size: 12px; }
+      .progress-count  { font-size: 11px; }
+
+      /* Store header: sub-label wraps below */
+      .store-hdr { padding: 11px 14px; }
+      .store-hdr-sub { margin-left: 0; width: 100%; }
+
+      /* ── THE CORE FIX: collapse to single column ── */
+      .item-card {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 14px;
+      }
+
+      /* Meta goes left-aligned, full width */
+      .item-meta { align-items: stretch; }
+
+      /* Price row gets a subtle pill background */
+      .item-price-row {
+        background: #f0f4fa;
+        border-radius: 8px;
+        padding: 9px 12px;
+      }
+      .price-stack { text-align: left; }
+
+      /* Buttons: already width:100%, just bump touch target */
+      .btn-buy    { padding: 13px 16px; font-size: 14px; }
+      .btn-status { padding: 11px 16px; font-size: 12px; }
+
+      /* Bottom section stacks */
+      .bottom  { flex-direction: column; gap: 16px; }
       .summary { min-width: 100%; }
-      .btn-buy { padding: 10px 14px; font-size: 13px; }
-      .progress-label { min-width: 100px; font-size: 12px; }
+
+      /* Footer */
+      .footer { padding: 22px 16px; font-size: 11.5px; }
+    }
+
+    /* ── Very small phones ≤ 380px ── */
+    @media (max-width: 380px) {
+      .item-name  { font-size: 14px; }
+      .item-specs { font-size: 11.5px; }
+      .line-total { font-size: 15px; }
     }
 
     @media print {
@@ -382,7 +397,7 @@
 <header class="header">
   <div class="logo-wrap">
     <div class="logo-icon">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M16 3L2 13.5V30H12V21H20V30H30V13.5L16 3Z" fill="#1c3a5e"/>
         <path d="M16 3L2 13.5" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-linecap="round"/>
         <path d="M16 3L30 13.5" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-linecap="round"/>
@@ -402,26 +417,11 @@
 
 <!-- ═══ INFO STRIP ═══ -->
 <div class="info-strip">
-  <div class="ic">
-    <label>Customer</label>
-    <span>Wynne Allen</span>
-  </div>
-  <div class="ic">
-    <label>Job</label>
-    <span>Sump Pump Battery Backup Installation</span>
-  </div>
-  <div class="ic">
-    <label>Prepared By</label>
-    <span>Bruce Milam Jr.</span>
-  </div>
-  <div class="ic">
-    <label>Date</label>
-    <span>June 16, 2026</span>
-  </div>
-  <div class="ic">
-    <label>Reference</label>
-    <span>CV-WYNNE-SP-2026</span>
-  </div>
+  <div class="ic"><label>Customer</label><span>Wynne Allen</span></div>
+  <div class="ic"><label>Job</label><span>Sump Pump Battery Backup Installation</span></div>
+  <div class="ic"><label>Prepared By</label><span>Bruce Milam Jr.</span></div>
+  <div class="ic"><label>Date</label><span>June 16, 2026</span></div>
+  <div class="ic"><label>Reference</label><span>CV-WYNNE-SP-2026</span></div>
 </div>
 
 <!-- ═══ MAIN ═══ -->
@@ -429,7 +429,7 @@
 
   <div class="section-eye">Materials List — Shop at Lowe's</div>
 
-  <!-- PURCHASE PROGRESS TRACKER -->
+  <!-- PROGRESS TRACKER -->
   <div class="progress-banner" id="progress-banner">
     <span class="progress-icon" id="progress-icon">🛒</span>
     <span class="progress-label" id="progress-label">Shopping Progress</span>
@@ -442,9 +442,8 @@
   <!-- LOWE'S CARD -->
   <div class="store-card">
 
-    <!-- Store header -->
     <div class="store-hdr">
-      <svg width="80" height="28" viewBox="0 0 80 28" xmlns="http://www.w3.org/2000/svg">
+      <svg width="76" height="26" viewBox="0 0 80 28" xmlns="http://www.w3.org/2000/svg">
         <rect width="80" height="28" rx="4" fill="#00508e"/>
         <text x="8" y="20" font-family="Arial Black, Arial" font-weight="900" font-size="16" fill="white" letter-spacing="1">LOWE'S</text>
       </svg>
@@ -452,175 +451,140 @@
       <span class="store-hdr-sub">4 items &nbsp;·&nbsp; lowes.com</span>
     </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th style="width:48%">Item</th>
-          <th class="c">Qty</th>
-          <th class="r">Unit Price</th>
-          <th class="r">Total</th>
-          <th class="c" style="width:155px">Order</th>
-        </tr>
-      </thead>
-      <tbody>
+    <div class="items-list">
 
-        <!-- ── ITEM 1: VEVOR BACKUP INVERTER ── -->
-        <tr data-id="item-1">
-          <td>
-            <div class="item-top">
-              <div class="item-name">VEVOR 2500W Sump Pump Battery Backup System</div>
+      <!-- ── ITEM 1: VEVOR BACKUP INVERTER ── -->
+      <div class="item-card" data-id="item-1">
+        <div class="item-detail">
+          <div class="item-name">VEVOR 2500W Sump Pump Battery Backup System</div>
+          <div class="item-badges">
+            <span class="badge badge-model">Model: SGPC2500W-121</span>
+            <span class="badge badge-item">Lowe's #7720081</span>
+          </div>
+          <div class="item-specs">
+            <strong>LCD Display</strong> · Auto-switches to battery on power loss<br>
+            2500W rated · 5000W peak · Dual outlets (supports 2 pumps)<br>
+            Pure sine wave · 20A fast charging · 22.7A operating current<br>
+            <strong>Includes:</strong> 3-ft battery cables, fuses, power cord
+          </div>
+        </div>
+        <div class="item-meta">
+          <div class="item-price-row">
+            <span class="qty-chip">1</span>
+            <div class="price-stack">
+              <div class="line-total">$249.99</div>
+              <div class="unit-price">per unit</div>
             </div>
-            <div style="margin-bottom:6px;">
-              <span class="badge badge-model">Model: SGPC2500W-121</span>
-              &nbsp;
-              <span class="badge badge-item">Lowe's #7720081</span>
-            </div>
-            <div class="item-specs">
-              <strong>LCD Display</strong> · Auto-switches to battery on power loss<br>
-              2500W rated · 5000W peak · Dual outlets (supports 2 pumps)<br>
-              Pure sine wave · 20A fast charging · 22.7A operating current<br>
-              <strong>Includes:</strong> 3-ft battery cables, fuses, power cord
-            </div>
-          </td>
-          <td class="td-center"><span class="qty-chip">1</span></td>
-          <td class="td-right">
-            <div class="line-total">$249.99</div>
-            <div class="unit-price">per unit</div>
-          </td>
-          <td class="td-right">
-            <div class="line-total">$249.99</div>
-          </td>
-          <td class="td-center">
-            <a class="btn-buy"
-               href="https://www.lowes.com/pd/VEVOR-2500W-Sump-Pump-Battery-Backup-System-LCD-Display-Auto-Switches-to-Battery-Inverter-Power-for-Continuous-Sump-Pump-Operation-Sump-Pump-Battery-Backup-Inverter-for-Emergency-and-Power-Outage/7720081"
-               target="_blank" rel="noopener">
+          </div>
+          <div class="item-actions">
+            <a class="btn-buy" href="https://www.lowes.com/pd/VEVOR-2500W-Sump-Pump-Battery-Backup-System-LCD-Display-Auto-Switches-to-Battery-Inverter-Power-for-Continuous-Sump-Pump-Operation-Sump-Pump-Battery-Backup-Inverter-for-Emergency-and-Power-Outage/7720081" target="_blank" rel="noopener">
               <svg viewBox="0 0 20 20"><path d="M3 1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm7 3a1 1 0 0 0 0 2h2.586L8.293 10.293a1 1 0 1 0 1.414 1.414L14 7.414V10a1 1 0 1 0 2 0V5a1 1 0 0 0-1-1h-5z"/></svg>
               Buy Now
             </a>
-            <button class="btn-status" onclick="toggleItem('item-1', this)">
-              <span class="chk-icon">○</span> Mark Purchased
-            </button>
-          </td>
-        </tr>
+            <button class="btn-status" onclick="toggleItem('item-1',this)"><span class="chk-icon">○</span> Mark Purchased</button>
+          </div>
+        </div>
+      </div>
 
-        <!-- ── ITEM 2: BASEMENT WATCHDOG BATTERY ── -->
-        <tr data-id="item-2">
-          <td>
-            <div class="item-top">
-              <div class="item-name">Basement Watchdog Maintenance Free (AGM) Standby Battery</div>
+      <!-- ── ITEM 2: BASEMENT WATCHDOG BATTERY ── -->
+      <div class="item-card" data-id="item-2">
+        <div class="item-detail">
+          <div class="item-name">Basement Watchdog Maintenance Free (AGM) Standby Battery</div>
+          <div class="item-badges">
+            <span class="badge badge-model">Model: BW-27AGM</span>
+            <span class="badge badge-item">Lowe's #955639</span>
+          </div>
+          <div class="item-specs">
+            <strong>Sealed AGM — zero maintenance</strong> · No water or fluid to add<br>
+            Up to 80-hour protection (10% duty cycle) · Runs pump intermittently for days<br>
+            Compatible with most Basement Watchdog systems (BWE, BWSP+, BWD12-120C+)<br>
+            <strong>Tip:</strong> Add a 2nd battery to double your backup run time
+          </div>
+        </div>
+        <div class="item-meta">
+          <div class="item-price-row">
+            <span class="qty-chip">1</span>
+            <div class="price-stack">
+              <div class="line-total">$209.00</div>
+              <div class="unit-price">per unit</div>
             </div>
-            <div style="margin-bottom:6px;">
-              <span class="badge badge-model">Model: BW-27AGM</span>
-              &nbsp;
-              <span class="badge badge-item">Lowe's #955639</span>
-            </div>
-            <div class="item-specs">
-              <strong>Sealed AGM — zero maintenance</strong> · No water or fluid to add<br>
-              Up to 80-hour protection (10% duty cycle) · Runs pump intermittently for days<br>
-              Compatible with most Basement Watchdog systems (BWE, BWSP+, BWD12-120C+)<br>
-              <strong>Tip:</strong> Add a 2nd battery to double your backup run time
-            </div>
-          </td>
-          <td class="td-center"><span class="qty-chip">1</span></td>
-          <td class="td-right">
-            <div class="line-total">$209.00</div>
-            <div class="unit-price">per unit</div>
-          </td>
-          <td class="td-right">
-            <div class="line-total">$209.00</div>
-          </td>
-          <td class="td-center">
-            <a class="btn-buy"
-               href="https://www.lowes.com/pd/Basement-Watchdog-Maintenance-Free-AGM-Standby-Battery/1000437963"
-               target="_blank" rel="noopener">
+          </div>
+          <div class="item-actions">
+            <a class="btn-buy" href="https://www.lowes.com/pd/Basement-Watchdog-Maintenance-Free-AGM-Standby-Battery/1000437963" target="_blank" rel="noopener">
               <svg viewBox="0 0 20 20"><path d="M3 1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm7 3a1 1 0 0 0 0 2h2.586L8.293 10.293a1 1 0 1 0 1.414 1.414L14 7.414V10a1 1 0 1 0 2 0V5a1 1 0 0 0-1-1h-5z"/></svg>
               Buy Now
             </a>
-            <button class="btn-status" onclick="toggleItem('item-2', this)">
-              <span class="chk-icon">○</span> Mark Purchased
-            </button>
-          </td>
-        </tr>
+            <button class="btn-status" onclick="toggleItem('item-2',this)"><span class="chk-icon">○</span> Mark Purchased</button>
+          </div>
+        </div>
+      </div>
 
-        <!-- ── ITEM 4: M-D DOOR THRESHOLD ── -->
-        <tr data-id="item-4">
-          <td>
-            <div class="item-top">
-              <div class="item-name">M-D 36-in x 3.75-in Aluminum/Vinyl Door Threshold</div>
+      <!-- ── ITEM 4: M-D DOOR THRESHOLD ── -->
+      <div class="item-card" data-id="item-4">
+        <div class="item-detail">
+          <div class="item-name">M-D 36-in x 3.75-in Aluminum/Vinyl Door Threshold</div>
+          <div class="item-badges">
+            <span class="badge badge-model">Model: 11821</span>
+            <span class="badge badge-item">Lowe's #5014020873</span>
+          </div>
+          <div class="item-specs">
+            <strong>Heavy-duty low-profile threshold</strong> · Aluminum with vinyl seal<br>
+            Blocks drafts, moisture, dust and insects · Screw-mount installation<br>
+            36-in length · Can be cut to fit with hacksaw · Black finish<br>
+            <strong>Includes:</strong> All hardware needed for installation
+          </div>
+        </div>
+        <div class="item-meta">
+          <div class="item-price-row">
+            <span class="qty-chip">1</span>
+            <div class="price-stack">
+              <div class="line-total">$28.48</div>
+              <div class="unit-price">per unit</div>
             </div>
-            <div style="margin-bottom:6px;">
-              <span class="badge badge-model">Model: 11821</span>
-              &nbsp;
-              <span class="badge badge-item">Lowe's #5014020873</span>
-            </div>
-            <div class="item-specs">
-              <strong>Heavy-duty low-profile threshold</strong> · Aluminum with vinyl seal<br>
-              Blocks drafts, moisture, dust and insects · Screw-mount installation<br>
-              36-in length · Can be cut to fit with hacksaw · Black finish<br>
-              <strong>Includes:</strong> All hardware needed for installation
-            </div>
-          </td>
-          <td class="td-center"><span class="qty-chip">1</span></td>
-          <td class="td-right">
-            <div class="line-total">$28.48</div>
-            <div class="unit-price">per unit</div>
-          </td>
-          <td class="td-right">
-            <div class="line-total">$28.48</div>
-          </td>
-          <td class="td-center">
-            <a class="btn-buy"
-               href="https://www.lowes.com/pd/M-D-36-in-x-3-75-in-Aluminum-Vinyl-Door-Threshold-Install-with-Screws/5014020873"
-               target="_blank" rel="noopener">
+          </div>
+          <div class="item-actions">
+            <a class="btn-buy" href="https://www.lowes.com/pd/M-D-36-in-x-3-75-in-Aluminum-Vinyl-Door-Threshold-Install-with-Screws/5014020873" target="_blank" rel="noopener">
               <svg viewBox="0 0 20 20"><path d="M3 1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm7 3a1 1 0 0 0 0 2h2.586L8.293 10.293a1 1 0 1 0 1.414 1.414L14 7.414V10a1 1 0 1 0 2 0V5a1 1 0 0 0-1-1h-5z"/></svg>
               Buy Now
             </a>
-            <button class="btn-status" onclick="toggleItem('item-4', this)">
-              <span class="chk-icon">○</span> Mark Purchased
-            </button>
-          </td>
-        </tr>
+            <button class="btn-status" onclick="toggleItem('item-4',this)"><span class="chk-icon">○</span> Mark Purchased</button>
+          </div>
+        </div>
+      </div>
 
-        <!-- ── ITEM 3: LARSON STORM DOOR SWEEP ── -->
-        <tr data-id="item-3">
-          <td>
-            <div class="item-top">
-              <div class="item-name">LARSON 37-1/4-in Black Storm Door Sweep</div>
+      <!-- ── ITEM 3: LARSON STORM DOOR SWEEP ── -->
+      <div class="item-card" data-id="item-3">
+        <div class="item-detail">
+          <div class="item-name">LARSON 37-1/4-in Black Storm Door Sweep</div>
+          <div class="item-badges">
+            <span class="badge badge-model">Model: 2029498R</span>
+            <span class="badge badge-item">Lowe's #618787</span>
+          </div>
+          <div class="item-specs">
+            <strong>Double expander sweep</strong> · Attaches to bottom of door for tight seal<br>
+            37-1/4-in length · Can be cut to fit · Black finish<br>
+            Replacement for torn or worn storm door sweep
+          </div>
+        </div>
+        <div class="item-meta">
+          <div class="item-price-row">
+            <span class="qty-chip">1</span>
+            <div class="price-stack">
+              <div class="line-total">$12.00</div>
+              <div class="unit-price">per unit</div>
             </div>
-            <div style="margin-bottom:6px;">
-              <span class="badge badge-model">Model: 2029498R</span>
-              &nbsp;
-              <span class="badge badge-item">Lowe's #618787</span>
-            </div>
-            <div class="item-specs">
-              <strong>Double expander sweep</strong> · Attaches to bottom of door for tight seal<br>
-              37-1/4-in length · Can be cut to fit · Black finish<br>
-              Replacement for torn or worn storm door sweep
-            </div>
-          </td>
-          <td class="td-center"><span class="qty-chip">1</span></td>
-          <td class="td-right">
-            <div class="line-total">$12.00</div>
-            <div class="unit-price">per unit</div>
-          </td>
-          <td class="td-right">
-            <div class="line-total">$12.00</div>
-          </td>
-          <td class="td-center">
-            <a class="btn-buy"
-               href="https://www.lowes.com/pd/LARSON-37-1-4-in-Black-Storm-Door-Sweep/50380624"
-               target="_blank" rel="noopener">
+          </div>
+          <div class="item-actions">
+            <a class="btn-buy" href="https://www.lowes.com/pd/LARSON-37-1-4-in-Black-Storm-Door-Sweep/50380624" target="_blank" rel="noopener">
               <svg viewBox="0 0 20 20"><path d="M3 1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm7 3a1 1 0 0 0 0 2h2.586L8.293 10.293a1 1 0 1 0 1.414 1.414L14 7.414V10a1 1 0 1 0 2 0V5a1 1 0 0 0-1-1h-5z"/></svg>
               Buy Now
             </a>
-            <button class="btn-status" onclick="toggleItem('item-3', this)">
-              <span class="chk-icon">○</span> Mark Purchased
-            </button>
-          </td>
-        </tr>
+            <button class="btn-status" onclick="toggleItem('item-3',this)"><span class="chk-icon">○</span> Mark Purchased</button>
+          </div>
+        </div>
+      </div>
 
-      </tbody>
-    </table>
+    </div><!-- /items-list -->
   </div><!-- /store-card -->
 
   <!-- BOTTOM AREA -->
@@ -628,40 +592,22 @@
 
     <div class="note">
       <strong>📋 How to order:</strong><br>
-      Click <strong>Buy Now</strong> next to each item — it opens directly to that product's page on Lowe's.<br>
-      Add both items to your Lowe's cart and check out in one session.<br><br>
-      <strong>🔋 Note on the battery:</strong> The VEVOR inverter requires a 12V deep-cycle battery (sold separately). The Basement Watchdog AGM battery above is what you need. For extended backup time during long outages, Bruce can add a second battery — just let him know.<br><br>
-      <strong>✅ Tracking tip:</strong> Once you've ordered an item, click <strong>Mark Purchased</strong> to check it off. The page remembers your progress.<br><br>
+      Click <strong>Buy Now</strong> next to each item — it opens directly to that product's page on Lowe's.
+      Add all items to your cart and check out in one session.<br><br>
+      <strong>🔋 Note on the battery:</strong> The VEVOR inverter requires a 12V deep-cycle battery (sold separately). The Basement Watchdog AGM battery above is the one you need. For extended backup time during long outages, Bruce can add a second battery — just let him know.<br><br>
+      <strong>✅ Tracking tip:</strong> Once you've ordered an item, tap <strong>Mark Purchased</strong> to check it off. The page remembers your progress.<br><br>
       <strong>Questions?</strong> Call or text Bruce at <strong>(216) 218-0253</strong>.
     </div>
 
     <div>
       <div class="summary">
         <div class="sum-head">Order Summary</div>
-        <div class="sum-row">
-          <span class="sum-lbl">VEVOR 2500W Backup Inverter</span>
-          <span class="sum-val">$249.99</span>
-        </div>
-        <div class="sum-row">
-          <span class="sum-lbl">Basement Watchdog AGM Battery</span>
-          <span class="sum-val">$209.00</span>
-        </div>
-        <div class="sum-row">
-          <span class="sum-lbl">M-D Door Threshold</span>
-          <span class="sum-val">$28.48</span>
-        </div>
-        <div class="sum-row">
-          <span class="sum-lbl">LARSON Storm Door Sweep</span>
-          <span class="sum-val">$12.00</span>
-        </div>
-        <div class="sum-row">
-          <span class="sum-lbl">Subtotal (4 items)</span>
-          <span class="sum-val">$499.47</span>
-        </div>
-        <div class="sum-row">
-          <span class="sum-lbl">Est. Tax (~8%)</span>
-          <span class="sum-val">$39.96</span>
-        </div>
+        <div class="sum-row"><span class="sum-lbl">VEVOR 2500W Backup Inverter</span><span class="sum-val">$249.99</span></div>
+        <div class="sum-row"><span class="sum-lbl">Basement Watchdog AGM Battery</span><span class="sum-val">$209.00</span></div>
+        <div class="sum-row"><span class="sum-lbl">M-D Door Threshold</span><span class="sum-val">$28.48</span></div>
+        <div class="sum-row"><span class="sum-lbl">LARSON Storm Door Sweep</span><span class="sum-val">$12.00</span></div>
+        <div class="sum-row"><span class="sum-lbl">Subtotal (4 items)</span><span class="sum-val">$499.47</span></div>
+        <div class="sum-row"><span class="sum-lbl">Est. Tax (~8%)</span><span class="sum-val">$39.96</span></div>
         <div class="sum-total">
           <span class="sum-lbl">Estimated Total</span>
           <span class="sum-val">$539.43</span>
@@ -709,53 +655,56 @@
   }
 
   function applyState(state) {
-    const rows = document.querySelectorAll('tr[data-id]');
-    let purchased = 0;
-    const total = rows.length;
+    // Now targeting div.item-card instead of tr
+    var cards = document.querySelectorAll('.item-card[data-id]');
+    var purchased = 0;
+    var total = cards.length;
 
-    rows.forEach(row => {
-      const id = row.dataset.id;
-      const btn = row.querySelector('.btn-status');
-      const icon = btn.querySelector('.chk-icon');
+    cards.forEach(function(card) {
+      var id   = card.dataset.id;
+      var btn  = card.querySelector('.btn-status');
+      var icon = btn.querySelector('.chk-icon');
+      // Button is written inline: <button><span>○</span> Mark Purchased</button>
+      // childNodes[0] = span, childNodes[1] = text node
+      var textNode = btn.childNodes[1];
 
       if (state[id]) {
-        row.classList.add('purchased');
+        card.classList.add('purchased');
         btn.classList.add('done');
         icon.textContent = '✓';
-        btn.childNodes[1].textContent = ' Purchased';
+        if (textNode) textNode.textContent = ' Purchased';
         purchased++;
       } else {
-        row.classList.remove('purchased');
+        card.classList.remove('purchased');
         btn.classList.remove('done');
         icon.textContent = '○';
-        btn.childNodes[1].textContent = ' Mark Purchased';
+        if (textNode) textNode.textContent = ' Mark Purchased';
       }
     });
 
-    // Update progress banner
-    const pct = total > 0 ? (purchased / total) * 100 : 0;
+    var pct = total > 0 ? (purchased / total) * 100 : 0;
     document.getElementById('progress-fill').style.width = pct + '%';
     document.getElementById('progress-count').textContent = purchased + ' of ' + total + ' purchased';
-    const banner = document.getElementById('progress-banner');
-    const label  = document.getElementById('progress-label');
-    const icon   = document.getElementById('progress-icon');
+
+    var banner = document.getElementById('progress-banner');
+    var label  = document.getElementById('progress-label');
+    var icon   = document.getElementById('progress-icon');
 
     if (purchased === 0) {
       banner.classList.remove('all-done');
       label.textContent = 'Shopping Progress';
-      icon.textContent = '🛒';
+      icon.textContent  = '🛒';
     } else if (purchased === total) {
       banner.classList.add('all-done');
       label.textContent = 'All Items Purchased!';
-      icon.textContent = '🎉';
+      icon.textContent  = '🎉';
     } else {
       banner.classList.remove('all-done');
       label.textContent = 'Shopping Progress';
-      icon.textContent = '🛒';
+      icon.textContent  = '🛒';
     }
   }
 
-  // Restore state on load
   applyState(loadState());
 </script>
 
